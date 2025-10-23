@@ -12,7 +12,7 @@
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #1e1e2e 0%, #2d3748 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
       margin: 0;
       padding: 0;
       min-height: 100vh;
@@ -28,8 +28,8 @@
       left: -50%;
       width: 200%;
       height: 200%;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
-      animation: rotate 20s linear infinite;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+      animation: rotate 25s linear infinite;
       z-index: 0;
       pointer-events: none;
     }
@@ -37,13 +37,13 @@
     body::after {
       content: '';
       position: fixed;
-      top: 20%;
-      right: 10%;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+      top: 15%;
+      right: 5%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
       border-radius: 50%;
-      animation: float 6s ease-in-out infinite;
+      animation: float 8s ease-in-out infinite;
       z-index: 0;
       pointer-events: none;
     }
@@ -54,74 +54,103 @@
     }
 
     @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-20px); }
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
     }
 
     header {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.9) 0%, rgba(139, 92, 246, 0.9) 100%);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.95) 0%, rgba(5, 150, 105, 0.95) 100%);
       backdrop-filter: blur(20px);
       color: #fff;
-      padding: 30px 20px;
+      padding: 35px 20px;
       text-align: center;
       position: relative;
       z-index: 1;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      border-bottom: 2px solid rgba(16, 185, 129, 0.3);
+      box-shadow: 0 15px 40px rgba(16, 185, 129, 0.2);
     }
 
     h1 {
       margin: 0;
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 700;
       letter-spacing: -0.5px;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
 
     .container {
       max-width: 1000px;
       margin: 40px auto;
-      background: rgba(30, 41, 59, 0.95);
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%);
       backdrop-filter: blur(20px);
-      padding: 30px;
-      border-radius: 20px;
+      padding: 35px;
+      border-radius: 24px;
       box-shadow: 
-        0 20px 40px rgba(0, 0, 0, 0.3),
-        0 0 60px rgba(59, 130, 246, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+        0 25px 50px rgba(0, 0, 0, 0.4),
+        0 0 80px rgba(16, 185, 129, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(16, 185, 129, 0.2);
       position: relative;
       z-index: 1;
       transform: translateY(0);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #10b981, #f59e0b, #10b981);
+      border-radius: 24px 24px 0 0;
+      background-size: 200% 100%;
+      animation: gradientShift 3s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
     }
 
     .container:hover {
-      transform: translateY(-5px);
+      transform: translateY(-8px);
       box-shadow: 
-        0 30px 50px rgba(0, 0, 0, 0.4),
-        0 0 80px rgba(59, 130, 246, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        0 35px 60px rgba(0, 0, 0, 0.5),
+        0 0 100px rgba(16, 185, 129, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    /* Button section wrapper */
+    .button-section {
+      margin-bottom: 25px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button-section a.btn {
+      margin: 0;
     }
 
     a.btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 12px 24px;
-      margin-bottom: 25px;
-      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      gap: 10px;
+      padding: 14px 26px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
       color: #fff;
       text-decoration: none;
       border-radius: 12px;
       font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
       transition: all 0.3s ease;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3);
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
     }
 
     a.btn::before {
@@ -131,8 +160,8 @@
       left: -100%;
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-      transition: left 0.6s ease;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
     }
 
     a.btn:hover::before {
@@ -140,61 +169,61 @@
     }
 
     a.btn:hover {
-      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.4);
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(16, 185, 129, 0.45);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       margin-top: 20px;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.7);
       backdrop-filter: blur(10px);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     }
 
     th {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.8) 0%, rgba(139, 92, 246, 0.8) 100%);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.9) 0%, rgba(5, 150, 105, 0.9) 100%);
       color: #fff;
-      padding: 18px 15px;
+      padding: 20px 18px;
       text-align: left;
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: 0.5px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 2px solid rgba(16, 185, 129, 0.3);
     }
 
     td {
-      padding: 18px 15px;
+      padding: 20px 18px;
       text-align: left;
-      border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.15);
       color: #e2e8f0;
       font-size: 15px;
       transition: background 0.3s ease;
     }
 
     tr:hover td {
-      background: rgba(59, 130, 246, 0.05);
+      background: rgba(16, 185, 129, 0.08);
     }
 
     td a {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       text-decoration: none;
-      padding: 8px 12px;
-      border-radius: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
       color: #fff;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.5px;
       transition: all 0.3s ease;
-      margin-right: 8px;
+      margin-right: 10px;
       position: relative;
       overflow: hidden;
     }
@@ -206,7 +235,7 @@
       left: -100%;
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
       transition: left 0.4s ease;
     }
 
@@ -216,86 +245,67 @@
 
     .edit {
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+      box-shadow: 0 5px 15px rgba(245, 158, 11, 0.35);
     }
 
     .edit:hover {
       background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
-      opacity: 1;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.45);
     }
 
     .delete {
       background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+      box-shadow: 0 5px 15px rgba(239, 68, 68, 0.35);
     }
 
     .delete:hover {
       background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
-      opacity: 1;
-    }
-
-    /* Back link styling */
-    a[style*="margin-top"] {
-      display: inline-flex !important;
-      align-items: center;
-      gap: 8px;
-      margin-top: 25px !important;
-      text-decoration: none;
-      color: #3b82f6;
-      font-size: 16px;
-      font-weight: 500;
-      transition: all 0.3s ease;
-      position: relative;
-      padding: 12px 20px;
-      border-radius: 10px;
-      background: rgba(59, 130, 246, 0.1);
-      border: 1px solid rgba(59, 130, 246, 0.2);
-    }
-
-    a[style*="margin-top"]:hover {
-      color: #8b5cf6;
-      background: rgba(139, 92, 246, 0.1);
-      border-color: rgba(139, 92, 246, 0.2);
-      transform: translateX(-5px);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.45);
     }
 
     /* Empty state */
     .empty-state {
       text-align: center;
-      padding: 60px 20px;
+      padding: 70px 20px;
       color: #94a3b8;
     }
 
     .empty-state-icon {
-      font-size: 48px;
-      margin-bottom: 20px;
-      opacity: 0.5;
+      font-size: 56px;
+      margin-bottom: 25px;
+      opacity: 0.6;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
     }
 
     .empty-state h3 {
-      font-size: 24px;
-      margin-bottom: 10px;
+      font-size: 26px;
+      margin-bottom: 12px;
       color: #e2e8f0;
+      font-weight: 700;
     }
 
     .empty-state p {
-      font-size: 16px;
-      margin-bottom: 30px;
+      font-size: 17px;
+      margin-bottom: 35px;
+      color: #94a3b8;
     }
 
     /* Responsive design */
     @media (max-width: 768px) {
       .container {
         margin: 20px;
-        padding: 20px;
+        padding: 25px;
       }
 
       h1 {
-        font-size: 28px;
+        font-size: 30px;
       }
 
       table {
@@ -303,13 +313,13 @@
       }
 
       th, td {
-        padding: 12px 8px;
+        padding: 14px 10px;
       }
 
       td a {
-        margin-bottom: 5px;
+        margin-bottom: 6px;
         font-size: 11px;
-        padding: 6px 10px;
+        padding: 7px 11px;
       }
     }
 
@@ -317,30 +327,35 @@
       .container {
         margin: 15px;
       }
+
+      a.btn {
+        font-size: 12px;
+        padding: 12px 20px;
+      }
     }
 
     /* Custom scrollbar for table */
     .table-wrapper {
       overflow-x: auto;
-      border-radius: 12px;
+      border-radius: 14px;
     }
 
     .table-wrapper::-webkit-scrollbar {
-      height: 8px;
+      height: 10px;
     }
 
     .table-wrapper::-webkit-scrollbar-track {
-      background: rgba(71, 85, 105, 0.2);
-      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 5px;
     }
 
     .table-wrapper::-webkit-scrollbar-thumb {
-      background: rgba(59, 130, 246, 0.5);
-      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.6);
+      border-radius: 5px;
     }
 
     .table-wrapper::-webkit-scrollbar-thumb:hover {
-      background: rgba(59, 130, 246, 0.7);
+      background: rgba(16, 185, 129, 0.8);
     }
   </style>
 </head>
@@ -349,53 +364,70 @@
   <h1>Lista de Proyectos</h1>
 </header>
 <div class="container">
-  <a class="btn" th:href="@{/proyectos/nuevo}">+ Agregar Proyecto</a>
-  <div style="margin:20px 0;">
-  <a class="btn" th:href="@{/proyectos/export/excel}">📊 Descargar Excel</a>
-  <a class="btn" th:href="@{/proyectos/export/pdf}">📄 Descargar PDF</a>
-</div>
+  <div class="button-section">
+    <!-- 🔹 Botón nuevo: Volver al Inicio -->
+    <a class="btn" th:href="@{/home}">
+      <span>🏠</span> Volver al Inicio
+    </a>
 
-  <table>
-    <thead>
-    <tr>
-      <th>ID</th>
-      <th>Nombre</th>
-      <th>Descripción</th>
-      <th>ID Empleado</th>
-      <th>Acciones</th>
-    </tr>
-    </thead>
-    <tbody>
-   <tr th:each="proyecto : ${proyectos}">
-    <td th:text="${proyecto.id}"></td>
-    <td th:text="${proyecto.nombre}"></td>
-    <td th:text="${proyecto.descripcion}"></td>
-    <td th:text="${proyecto.empleadoId}"></td>
-    <td>
-      <a class="edit"
-         th:href="@{/proyectos/editar/{id}(id=${proyecto.id})}">Editar</a>
-      <a class="delete"
-         th:href="@{/proyectos/eliminar/{id}(id=${proyecto.id})}"
-         onclick="return confirm('¿Eliminar proyecto?');">Eliminar</a>
-  </td>
-</tr>
+    <a class="btn" th:href="@{/proyectos/nuevo}">
+      <span>📁</span> Agregar Proyecto
+    </a>
+    
+    <a class="btn" th:href="@{/proyectos/export/excel}">📊 Descargar Excel</a>
+    
+    <a class="btn" th:href="@{/proyectos/export/pdf}">📄 Descargar PDF</a>
+  </div>
 
-    </tbody>
-  </table>
-  <a th:href="@{/home}" style="display:inline-block;margin-top:15px;">← Volver al Home</a>
+  <div class="table-wrapper" th:if="${not #lists.isEmpty(proyectos)}">
+    <table>
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Acciones</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="proyecto : ${proyectos}">
+        <td th:text="${proyecto.id}"></td>
+        <td th:text="${proyecto.nombre}"></td>
+        <td th:text="${proyecto.descripcion}"></td>
+        <td>
+          <a class="edit" th:href="@{/proyectos/editar/{id}(id=${proyecto.id})}">
+            <span>✏️</span> Editar
+          </a>
+          <a class="delete" th:href="@{/proyectos/eliminar/{id}(id=${proyecto.id})}"
+             onclick="return confirm('¿Eliminar proyecto?');">
+            <span>🗑️</span> Eliminar
+          </a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Estado vacío cuando no hay proyectos -->
+  <div class="empty-state" th:if="${#lists.isEmpty(proyectos)}">
+    <div class="empty-state-icon">📁</div>
+    <h3>No hay proyectos registrados</h3>
+    <p>Comienza agregando el primer proyecto a tu sistema.</p>
+    <a class="btn" th:href="@{/proyectos/nuevo}">
+      <span>📁</span> Agregar Primer Proyecto
+    </a>
+  </div>
 </div>
 
 <script>
-  // Add loading animation on page load
+  // Animaciones (igual que antes)
   document.addEventListener('DOMContentLoaded', function() {
     const container = document.querySelector('.container');
     const header = document.querySelector('header');
     
-    // Header animation
     header.style.opacity = '0';
     header.style.transform = 'translateY(-30px)';
     
-    // Container animation
     container.style.opacity = '0';
     container.style.transform = 'translateY(30px)';
     
@@ -412,7 +444,6 @@
     }, 300);
   });
 
-  // Add hover effects to table rows
   document.addEventListener('DOMContentLoaded', function() {
     const rows = document.querySelectorAll('tbody tr');
     rows.forEach(row => {

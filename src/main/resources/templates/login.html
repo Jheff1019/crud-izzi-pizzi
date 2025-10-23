@@ -12,7 +12,7 @@
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #1e1e2e 0%, #2d3748 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
       margin: 0;
       padding: 0;
       display: flex;
@@ -31,8 +31,8 @@
       left: -50%;
       width: 200%;
       height: 200%;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
-      animation: rotate 20s linear infinite;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+      animation: rotate 25s linear infinite;
       z-index: 0;
     }
 
@@ -41,11 +41,11 @@
       position: absolute;
       top: 20%;
       right: 10%;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
       border-radius: 50%;
-      animation: float 6s ease-in-out infinite;
+      animation: float 8s ease-in-out infinite;
       z-index: 0;
     }
 
@@ -55,71 +55,96 @@
     }
 
     @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-20px); }
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
     }
 
     .login-container {
-      background: rgba(30, 41, 59, 0.95);
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%);
       backdrop-filter: blur(20px);
-      width: 420px;
-      padding: 40px;
-      border-radius: 20px;
+      width: 450px;
+      padding: 45px;
+      border-radius: 24px;
       box-shadow: 
-        0 20px 40px rgba(0, 0, 0, 0.3),
-        0 0 60px rgba(59, 130, 246, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        0 25px 50px rgba(0, 0, 0, 0.4),
+        0 0 80px rgba(16, 185, 129, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
       text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(16, 185, 129, 0.2);
       position: relative;
       z-index: 1;
       transform: translateY(0);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .login-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #10b981, #f59e0b, #10b981);
+      border-radius: 24px 24px 0 0;
+      background-size: 200% 100%;
+      animation: gradientShift 3s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
     }
 
     .login-container:hover {
-      transform: translateY(-5px);
+      transform: translateY(-8px);
       box-shadow: 
-        0 30px 50px rgba(0, 0, 0, 0.4),
-        0 0 80px rgba(59, 130, 246, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        0 35px 60px rgba(0, 0, 0, 0.5),
+        0 0 100px rgba(16, 185, 129, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .login-header {
-      margin-bottom: 30px;
+      margin-bottom: 35px;
     }
 
     .login-icon {
-      width: 60px;
-      height: 60px;
-      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
       border-radius: 50%;
-      margin: 0 auto 20px;
+      margin: 0 auto 25px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+      box-shadow: 0 15px 30px rgba(16, 185, 129, 0.35);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 15px 30px rgba(16, 185, 129, 0.35); }
+      50% { transform: scale(1.05); box-shadow: 0 20px 40px rgba(16, 185, 129, 0.45); }
     }
 
     .login-icon::before {
       content: '👤';
-      font-size: 24px;
-      filter: brightness(0) invert(1);
+      font-size: 32px;
     }
 
     h1 {
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       color: #f8fafc;
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 700;
       letter-spacing: -0.5px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
 
     .subtitle {
       color: #94a3b8;
-      font-size: 16px;
-      margin-bottom: 30px;
+      font-size: 17px;
+      margin-bottom: 35px;
       font-weight: 400;
+      line-height: 1.5;
     }
 
     .form-group {
@@ -130,11 +155,11 @@
     label {
       display: block;
       text-align: left;
-      margin-bottom: 8px;
-      font-weight: 600;
+      margin-bottom: 10px;
+      font-weight: 700;
       color: #e2e8f0;
-      font-size: 14px;
-      letter-spacing: 0.5px;
+      font-size: 13px;
+      letter-spacing: 1px;
       text-transform: uppercase;
     }
 
@@ -146,13 +171,14 @@
     input[type="password"] {
       width: 100%;
       padding: 16px 20px;
-      background: rgba(15, 23, 42, 0.6);
-      border: 2px solid rgba(71, 85, 105, 0.5);
+      background: rgba(15, 23, 42, 0.7);
+      border: 2px solid rgba(16, 185, 129, 0.2);
       border-radius: 12px;
       font-size: 16px;
       color: #f8fafc;
       transition: all 0.3s ease;
       backdrop-filter: blur(10px);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     input[type="text"]::placeholder,
@@ -164,34 +190,34 @@
     input[type="text"]:focus,
     input[type="password"]:focus {
       outline: none;
-      border-color: #3b82f6;
+      border-color: #10b981;
       box-shadow: 
-        0 0 0 3px rgba(59, 130, 246, 0.1),
-        0 0 20px rgba(59, 130, 246, 0.2);
-      background: rgba(15, 23, 42, 0.8);
+        0 0 0 3px rgba(16, 185, 129, 0.15),
+        0 0 25px rgba(16, 185, 129, 0.25);
+      background: rgba(15, 23, 42, 0.9);
     }
 
     input[type="text"]:hover,
     input[type="password"]:hover {
-      border-color: rgba(71, 85, 105, 0.8);
+      border-color: rgba(16, 185, 129, 0.4);
     }
 
     button {
       width: 100%;
-      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
       color: #fff;
       border: none;
       padding: 16px;
       border-radius: 12px;
       cursor: pointer;
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
       transition: all 0.3s ease;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
     }
 
     button::before {
@@ -201,8 +227,8 @@
       left: -100%;
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-      transition: left 0.6s ease;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
     }
 
     button:hover::before {
@@ -210,58 +236,67 @@
     }
 
     button:hover {
-      background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
-      transform: translateY(-2px);
-      box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(16, 185, 129, 0.45);
     }
 
     button:active {
-      transform: translateY(0);
+      transform: translateY(-1px);
     }
 
     .error {
-      background: rgba(239, 68, 68, 0.1);
+      background: rgba(239, 68, 68, 0.15);
       color: #fca5a5;
-      margin-bottom: 20px;
+      margin-bottom: 25px;
       font-size: 14px;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 2px solid rgba(239, 68, 68, 0.3);
       backdrop-filter: blur(10px);
       animation: shake 0.5s ease-in-out;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .error strong {
+      color: #ef4444;
+      display: block;
+      margin-bottom: 4px;
     }
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
     }
 
     .forgot-password {
       display: inline-block;
-      margin-top: 25px;
+      margin-top: 30px;
       text-decoration: none;
-      color: #3b82f6;
+      color: #10b981;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       transition: all 0.3s ease;
       position: relative;
+      letter-spacing: 0.3px;
     }
 
     .forgot-password::after {
       content: '';
       position: absolute;
-      bottom: -2px;
+      bottom: -3px;
       left: 0;
       width: 0;
       height: 2px;
-      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      background: linear-gradient(90deg, #10b981, #f59e0b);
       transition: width 0.3s ease;
     }
 
     .forgot-password:hover {
-      color: #8b5cf6;
-      transform: translateY(-1px);
+      color: #059669;
+      transform: translateY(-2px);
     }
 
     .forgot-password:hover::after {
@@ -272,11 +307,20 @@
     @media (max-width: 480px) {
       .login-container {
         width: 90%;
-        padding: 30px 20px;
+        padding: 35px 25px;
         margin: 20px;
       }
       
       h1 {
+        font-size: 30px;
+      }
+
+      .login-icon {
+        width: 60px;
+        height: 60px;
+      }
+
+      .login-icon::before {
         font-size: 28px;
       }
     }
@@ -284,7 +328,7 @@
     /* Loading state for button */
     .loading {
       pointer-events: none;
-      opacity: 0.7;
+      opacity: 0.8;
     }
 
     .loading::after {
@@ -292,18 +336,36 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 20px;
-      height: 20px;
-      margin: -10px 0 0 -10px;
-      border: 2px solid transparent;
-      border-top: 2px solid #fff;
+      width: 22px;
+      height: 22px;
+      margin: -11px 0 0 -11px;
+      border: 3px solid transparent;
+      border-top: 3px solid #fff;
       border-radius: 50%;
-      animation: spin 1s linear infinite;
+      animation: spin 0.8s linear infinite;
     }
 
     @keyframes spin {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
+    }
+
+    /* Input focus effects */
+    .input-wrapper::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #10b981, #f59e0b);
+      transform: translateX(-50%);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .input-wrapper:focus-within::after {
+      width: 100%;
     }
   </style>
 </head>
@@ -355,13 +417,28 @@
     document.addEventListener('DOMContentLoaded', function() {
       const container = document.querySelector('.login-container');
       container.style.opacity = '0';
-      container.style.transform = 'translateY(20px)';
+      container.style.transform = 'translateY(30px)';
       
       setTimeout(() => {
         container.style.transition = 'all 0.6s ease';
         container.style.opacity = '1';
         container.style.transform = 'translateY(0)';
       }, 100);
+    });
+
+    // Add input animation effects
+    document.addEventListener('DOMContentLoaded', function() {
+      const inputs = document.querySelectorAll('input');
+      inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+          this.parentElement.style.transform = 'scale(1.02)';
+          this.parentElement.style.transition = 'transform 0.2s ease';
+        });
+        
+        input.addEventListener('blur', function() {
+          this.parentElement.style.transform = 'scale(1)';
+        });
+      });
     });
   </script>
 </body>
